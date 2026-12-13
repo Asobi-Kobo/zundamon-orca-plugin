@@ -1,0 +1,243 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "zundamon-voice",
+  "name": "ずんだもん読み上げ（非公式）",
+  "version": "0.3.3",
+  "description": "Orca上のエージェントやbotの返答を、手元のVOICEVOX（ずんだもんなど）で読み上げます。botごとに声とON/OFFを選べます。VOICEVOX・東北ずん子プロジェクトとは関係のない非公式プラグインです。",
+  "author": { "name": "Asobi" },
+  "license": "MIT",
+  "repository": "https://github.com/Asobi-Kobo/zundamon-orca-plugin",
+  "homepage": "https://github.com/Asobi-Kobo/zundamon-orca-plugin",
+  "engines": {
+    "orca": ">=1.4.276"
+  },
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "contributes": {
+    "events": [
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "commands": [
+      {
+        "id": "zundamon.toggle",
+        "title": "ずんだもん: 読み上げのON/OFF"
+      },
+      {
+        "id": "zundamon.test",
+        "title": "ずんだもん: テスト読み上げ"
+      },
+      {
+        "id": "zundamon.repeat",
+        "title": "ずんだもん: 最後の読み上げをもう一度"
+      },
+      {
+        "id": "zundamon.stop",
+        "title": "ずんだもん: 読み上げを止める"
+      },
+      {
+        "id": "zundamon.speakers",
+        "title": "ずんだもん: 話者IDの一覧を見る"
+      },
+      {
+        "id": "zundamon.bots",
+        "title": "ずんだもん: botの声の割り当てを見る"
+      },
+      {
+        "id": "zundamon.botTest",
+        "title": "ずんだもん: botの声を順番に試す"
+      },
+      {
+        "id": "zundamon.diagnose",
+        "title": "ずんだもん: 動作チェック"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "zundamon",
+        "text": "ずんだもん",
+        "icon": "bell",
+        "tooltip": "ずんだもん読み上げ（押すとON/OFF）",
+        "command": "zundamon.toggle"
+      }
+    ],
+    "settings": [
+      {
+        "key": "enabled",
+        "title": "読み上げる",
+        "description": "OFFにすると何も読み上げません。ステータスバーの「ずんだもん」を押しても切り替えられます。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "speakerId",
+        "title": "既定の話者ID（スタイルID）",
+        "description": "割り当てのないbotや、bot以外のエージェントに使う声。3 はずんだもん（ノーマル）。「ずんだもん: 話者IDの一覧を見る」で確認できます。",
+        "type": "integer",
+        "default": 3,
+        "minimum": 0
+      },
+      {
+        "key": "volume",
+        "title": "音量",
+        "description": "1.0が標準です（VOICEVOXの volumeScale）。",
+        "type": "number",
+        "default": 1,
+        "minimum": 0,
+        "maximum": 2
+      },
+      {
+        "key": "speed",
+        "title": "話す速さ",
+        "description": "1.0が標準です（VOICEVOXの speedScale）。",
+        "type": "number",
+        "default": 1.1,
+        "minimum": 0.5,
+        "maximum": 2
+      },
+      {
+        "key": "maxChars",
+        "title": "読み上げる最大文字数",
+        "description": "返答が長いときは、ここまでで切って「以下省略なのだ」と言います。",
+        "type": "integer",
+        "default": 150,
+        "minimum": 20,
+        "maximum": 2000
+      },
+      {
+        "key": "textSource",
+        "title": "読み上げる内容",
+        "description": "返答本文の取り方です。ふつうは「自動」のままで大丈夫です。",
+        "type": "string",
+        "enum": [
+          "auto",
+          "orca-cli",
+          "transcript",
+          "terminal",
+          "notify-only",
+          "mcp-only"
+        ],
+        "enumLabels": [
+          "自動（Orcaの記録 → 会話ログ → 画面の順に試す）",
+          "Orcaの記録だけ（orca agent list/read）",
+          "Claude Codeの会話ログだけ",
+          "ターミナル画面から（荒め）",
+          "本文は読まず「終わったのだ」だけ",
+          "エージェントがspeakツールを呼んだときだけ"
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "botVoices",
+        "title": "botごとの声とON/OFF",
+        "type": "string",
+        "multiline": true,
+        "default": "",
+        "maxLength": 4000,
+        "placeholder": "（空です。右のサイドバーのパネルで選ぶとここに入ります）",
+        "description": "右のサイドバーのパネル「ずんだもん: botの声」で選ぶと、ここに書き込まれます。手で書くときは1行に1つ「bot名 = 声」。声はキャラクター名（スタイルは（）で）か話者ID。末尾に「, off」で読み上げだけ止め、「= off」でもOFF。#から後ろはメモ。"
+      },
+      {
+        "key": "otherBots",
+        "title": "上に書いていないbot",
+        "type": "string",
+        "default": "speak",
+        "enum": [
+          "speak",
+          "off"
+        ],
+        "enumLabels": [
+          "既定の声で読む",
+          "読まない"
+        ]
+      },
+      {
+        "key": "nonBotAgents",
+        "title": "bot以外のエージェント",
+        "type": "string",
+        "default": "speak",
+        "enum": [
+          "speak",
+          "off"
+        ],
+        "enumLabels": [
+          "既定の声で読む",
+          "読まない"
+        ],
+        "description": "ワークスペースのターミナルなどで動く、bot ではないエージェントの扱い。"
+      },
+      {
+        "key": "agentFilter",
+        "title": "読み上げるエージェント",
+        "description": "カンマ区切り（例: claude,codex,gemini）。空なら全部読み上げます。",
+        "type": "string",
+        "default": "",
+        "maxLength": 200,
+        "placeholder": "claude,codex"
+      },
+      {
+        "key": "announceWaiting",
+        "title": "確認待ちを知らせる",
+        "description": "エージェントが許可や返事を待っているとき「確認を待ってるのだ」と言います。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "interrupt",
+        "title": "新しい読み上げで前の再生を止める",
+        "description": "OFFにすると順番待ちで全部読みます。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "voicevoxUrl",
+        "title": "VOICEVOXのアドレス",
+        "description": "VOICEVOXエンジンのアドレス。ふつうは変えなくて大丈夫です。",
+        "type": "string",
+        "default": "http://127.0.0.1:50021",
+        "maxLength": 200
+      },
+      {
+        "key": "orcaCliPath",
+        "title": "orcaコマンドの場所（任意）",
+        "description": "空なら自動で探します。見つからないときだけ orca.exe のフルパスを入れてください。",
+        "type": "string",
+        "default": "",
+        "maxLength": 1000,
+        "placeholder": "C:\\Users\\you\\AppData\\Local\\Programs\\Orca\\resources\\bin\\orca.exe"
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "zundamon",
+        "url": "http://127.0.0.1:50921/mcp"
+      }
+    ],
+    "panels": [
+      {
+        "id": "bots",
+        "title": "ずんだもん: botの声",
+        "icon": "bot",
+        "entry": "panel/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "terminal:read"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "notifications:show"
+    }
+  ]
+}

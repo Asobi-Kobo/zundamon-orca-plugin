@@ -1,0 +1,11 @@
+{
+  "name": "zundamon-orca-plugin",
+  "version": "0.3.3",
+  "private": true,
+  "type": "module",
+  "description": "Orca のエージェントの返事を VOICEVOX（ずんだもん）で読み上げるプラグイン（非公式）",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/units.test.mjs test/worker.test.mjs test/bots.test.mjs test/panel-api.test.mjs"
+  }
+}
