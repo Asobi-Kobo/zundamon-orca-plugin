@@ -4,10 +4,28 @@
   "execution": "trusted-worker",
   "id": "zundamon-voice",
   "name": "ずんだもん読み上げ（非公式）",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Orca上のエージェントやbotの返答を、手元のVOICEVOX（ずんだもんなど）で読み上げます。botごとに声とON/OFFを選べます。VOICEVOX・東北ずん子プロジェクトとは関係のない非公式プラグインです。",
   "author": { "name": "Asobi" },
   "license": "MIT",
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "右サイドバーのパネル「ずんだもん: botの声」。架空のbot6件（ねこbotなど）に、ずんだもんや四国めたんなどの声とOn/Offを選んでいる表"
+  },
+  "screenshots": [
+    {
+      "path": "images/panel-dark.png",
+      "alt": "パネル「ずんだもん: botの声」（ダークテーマ）。ねこbot・受付botなど架空のbotごとに声とOn/Offを選ぶ表と、「そのほか」の設定",
+      "caption": "botごとに声とOn/Offを選べます（架空のbot）",
+      "theme": "dark"
+    },
+    {
+      "path": "images/panel-light.png",
+      "alt": "パネル「ずんだもん: botの声」（ライトテーマ）。架空のbotごとに声とOn/Offを選ぶ表と、「そのほか」の設定",
+      "caption": "ライトテーマでの表示",
+      "theme": "light"
+    }
+  ],
   "repository": "https://github.com/Asobi-Kobo/zundamon-orca-plugin",
   "homepage": "https://github.com/Asobi-Kobo/zundamon-orca-plugin",
   "engines": {

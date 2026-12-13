@@ -1,6 +1,6 @@
 {
   "name": "zundamon-orca-plugin",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "private": true,
   "type": "module",
   "description": "Orca のエージェントの返事を VOICEVOX（ずんだもん）で読み上げるプラグイン（非公式）",
