@@ -1,4 +1,8 @@
-# 変更履歴
+# 変更履歴 / Changelog
+
+## 0.3.6
+- プラグイン名と説明を日英併記にし、README に英語版を足しました（機能・設定・権限の変更はありません）。
+- Bilingual (Japanese/English) plugin name and description, and an English README. No change to features, settings or permissions.
 
 ## 0.3.5
 - Orca のコミュニティプラグイン一覧に載せるための公開準備（機能の変更はありません）。

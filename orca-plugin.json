@@ -3,9 +3,9 @@
   "manifestVersion": 2,
   "execution": "trusted-worker",
   "id": "zundamon-voice",
-  "name": "ずんだもん読み上げ（非公式）",
-  "version": "0.3.5",
-  "description": "Orca上のエージェントやbotの返答を、手元のVOICEVOX（ずんだもんなど）で読み上げます。botごとに声とON/OFFを選べます。VOICEVOX・東北ずん子プロジェクトとは関係のない非公式プラグインです。",
+  "name": "ずんだもん読み上げ（非公式） / Zundamon Voice (unofficial)",
+  "version": "0.3.6",
+  "description": "Orca上のエージェントやbotの返答を、手元のVOICEVOX（ずんだもんなど）で読み上げる非公式プラグインです。 Reads Orca agent and bot replies aloud with your local VOICEVOX (Zundamon and other voices); an unofficial plugin, not affiliated with VOICEVOX.",
   "author": { "name": "Asobi" },
   "license": "MIT",
   "cover": {
